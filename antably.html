@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Team Launch Voting</title>
+<style>
+body{
+    font-family: Arial;
+    background:#f4f6fb;
+    text-align:center;
+    padding:40px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+button{
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.first{background:#4CAF50;color:white;}
+.second{background:#2196F3;color:white;}
+.reset{background:#ff4444;color:white;}
+
+input{
+    padding:10px;
+    width:70%;
+    margin:10px;
+    font-size:16px;
+}
+
+.launch{
+    margin-top:30px;
+    text-align:left;
+}
+
+h2{
+    border-bottom:2px solid #eee;
+    padding-bottom:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🚀 Team Launch Vote</h1>
+
+<input id="name" placeholder="Enter your name">
+
+<br>
+
+<button class="first" onclick="vote('first')">Vote First Launch</button>
+<button class="second" onclick="vote('second')">Vote Second Launch</button>
+
+<div class="launch">
+<h2>First Launch Team</h2>
+<ul id="firstList"></ul>
+</div>
+
+<div class="launch">
+<h2>Second Launch Team</h2>
+<ul id="secondList"></ul>
+</div>
+
+<br>
+
+<button class="reset" onclick="resetVotes()">Reset All Votes</button>
+
+</div>
+
+<script>
+
+let firstLaunch = JSON.parse(localStorage.getItem("firstLaunch")) || [];
+let secondLaunch = JSON.parse(localStorage.getItem("secondLaunch")) || [];
+
+function vote(type){
+
+let name = document.getElementById("name").value.trim();
+
+if(!name){
+alert("Please enter your name");
+return;
+}
+
+if(firstLaunch.includes(name) || secondLaunch.includes(name)){
+alert("You already voted!");
+return;
+}
+
+if(type === "first"){
+firstLaunch.push(name);
+}else{
+secondLaunch.push(name);
+}
+
+save();
+render();
+
+document.getElementById("name").value = "";
+}
+
+function save(){
+localStorage.setItem("firstLaunch", JSON.stringify(firstLaunch));
+localStorage.setItem("secondLaunch", JSON.stringify(secondLaunch));
+}
+
+function render(){
+
+let firstList = document.getElementById("firstList");
+let secondList = document.getElementById("secondList");
+
+firstList.innerHTML = "";
+secondList.innerHTML = "";
+
+firstLaunch.forEach(n=>{
+let li = document.createElement("li");
+li.textContent = n;
+firstList.appendChild(li);
+});
+
+secondLaunch.forEach(n=>{
+let li = document.createElement("li");
+li.textContent = n;
+secondList.appendChild(li);
+});
+
+}
+
+function resetVotes(){
+if(confirm("Reset all votes?")){
+firstLaunch=[];
+secondLaunch=[];
+save();
+render();
+}
+}
+
+render();
+
+</script>
+
+</body>
+</html>
